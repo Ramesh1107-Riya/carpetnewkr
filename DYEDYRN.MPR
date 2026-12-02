@@ -1,6 +1,6 @@
 *       *********************************************************
 *       *                                                         
-*       * 17/11/2026            DYEDYRN.MPR             13:19:52  
+*       * 02/12/2026            DYEDYRN.MPR             17:28:30  
 *       *                                                         
 *       *********************************************************
 *       *                                                         
@@ -26,24 +26,24 @@
 SET SYSMENU TO
 SET SYSMENU AUTOMATIC
 
-DEFINE PAD _7lz0skng9 OF _MSYSMENU PROMPT "System Setup" COLOR SCHEME 3 ;
+DEFINE PAD _7me11ge15 OF _MSYSMENU PROMPT "System Setup" COLOR SCHEME 3 ;
 	KEY ALT+S, ""
-DEFINE PAD _7lz0sknga OF _MSYSMENU PROMPT "\<Transaction" COLOR SCHEME 3 ;
+DEFINE PAD _7me11ge16 OF _MSYSMENU PROMPT "\<Transaction" COLOR SCHEME 3 ;
 	KEY ALT+T, ""
-DEFINE PAD _7lz0skngb OF _MSYSMENU PROMPT "\<Dyed Yarn Reports" COLOR SCHEME 3 ;
+DEFINE PAD _7me11ge17 OF _MSYSMENU PROMPT "\<Dyed Yarn Reports" COLOR SCHEME 3 ;
 	KEY ALT+D, ""
-DEFINE PAD _7lz0skngc OF _MSYSMENU PROMPT "\<White Yarn Reports" COLOR SCHEME 3 ;
+DEFINE PAD _7me11ge18 OF _MSYSMENU PROMPT "\<White Yarn Reports" COLOR SCHEME 3 ;
 	KEY ALT+W, ""
-DEFINE PAD _7lz0skngd OF _MSYSMENU PROMPT "S\<ystem Utilities" COLOR SCHEME 3 ;
+DEFINE PAD _7me11ge19 OF _MSYSMENU PROMPT "S\<ystem Utilities" COLOR SCHEME 3 ;
 	KEY ALT+Y, ""
-DEFINE PAD _7lz0sknge OF _MSYSMENU PROMPT "\<Exit" COLOR SCHEME 3 ;
+DEFINE PAD _7me11ge1a OF _MSYSMENU PROMPT "\<Exit" COLOR SCHEME 3 ;
 	KEY ALT+E, ""
-ON PAD _7lz0skng9 OF _MSYSMENU ACTIVATE POPUP systemsetu
-ON PAD _7lz0sknga OF _MSYSMENU ACTIVATE POPUP transactio
-ON PAD _7lz0skngb OF _MSYSMENU ACTIVATE POPUP dyedyarnre
-ON PAD _7lz0skngc OF _MSYSMENU ACTIVATE POPUP whiteyarnr
-ON PAD _7lz0skngd OF _MSYSMENU ACTIVATE POPUP systemutil
-ON SELECTION PAD _7lz0sknge OF _MSYSMENU DO ENDPRG
+ON PAD _7me11ge15 OF _MSYSMENU ACTIVATE POPUP systemsetu
+ON PAD _7me11ge16 OF _MSYSMENU ACTIVATE POPUP transactio
+ON PAD _7me11ge17 OF _MSYSMENU ACTIVATE POPUP dyedyarnre
+ON PAD _7me11ge18 OF _MSYSMENU ACTIVATE POPUP whiteyarnr
+ON PAD _7me11ge19 OF _MSYSMENU ACTIVATE POPUP systemutil
+ON SELECTION PAD _7me11ge1a OF _MSYSMENU DO ENDPRG
 
 DEFINE POPUP systemsetu MARGIN RELATIVE SHADOW COLOR SCHEME 4
 DEFINE BAR 1 OF systemsetu PROMPT "White Yarn Opening"
@@ -68,14 +68,18 @@ DEFINE BAR 5 OF transactio PROMPT "--------------Dyed Yarn--------------"
 DEFINE BAR 6 OF transactio PROMPT "Dyeing Order to Dyehouse"
 DEFINE BAR 7 OF transactio PROMPT "Receive Dyed Yarn from Dyehouse"
 DEFINE BAR 8 OF transactio PROMPT "Issue Yarn/Silk/Cotton to Supplier"
-DEFINE BAR 9 OF transactio PROMPT "Return Yarn/Silk/Cotton from Supplier"
+DEFINE BAR 9 OF transactio PROMPT "Bulk Yarn Issue to Supplier"
+DEFINE BAR 10 OF transactio PROMPT "Return Yarn/Silk/Cotton from Supplier"
+DEFINE BAR 11 OF transactio PROMPT "Bulk Yarn Return from Supplier"
 ON BAR 2 OF transactio ACTIVATE POPUP _4md0yh5fe
 ON BAR 3 OF transactio ACTIVATE POPUP _4md0yg7c6
 ON SELECTION BAR 4 OF transactio do form yrnissdy
 ON SELECTION BAR 6 OF transactio do form witrnord
 ON SELECTION BAR 7 OF transactio do form wirecv
 ON SELECTION BAR 8 OF transactio do  form wiissue
-ON SELECTION BAR 9 OF transactio do form wireturn
+ON SELECTION BAR 9 OF transactio do wibulk
+ON SELECTION BAR 10 OF transactio do form wireturn
+ON SELECTION BAR 11 OF transactio do wibulkretn
 
 DEFINE POPUP _4md0yh5fe MARGIN RELATIVE SHADOW COLOR SCHEME 4
 DEFINE BAR 1 OF _4md0yh5fe PROMPT "Raw Material Order(Yarn/Silk/Cotton)"
