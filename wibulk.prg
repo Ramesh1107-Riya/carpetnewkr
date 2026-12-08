@@ -20,7 +20,7 @@
 * Needs (once):  DO wiissue_addgrp   and   DO wiissue_bulk_create
 * For scripts:   lSilent = .T. (no dialogs, Msg returns Yes), lCheckStock = .F.
 *=====================================================================
-#DEFINE WIBULK_VER "2026-11-16 GRPID f"
+#DEFINE WIBULK_VER "2026-12-08 GRPID bill"
 IF TYPE("goWiBulk") = "O" .AND. !ISNULL(goWiBulk)
 	IF TYPE("goWiBulk.cVer") = "C" .AND. goWiBulk.cVer == WIBULK_VER
 		goWiBulk.Show()
@@ -502,8 +502,15 @@ DEFINE CLASS frmWiBulk AS Form
 
 	* GRPID / quantity changed on screen: order info + division preview
 	PROCEDURE Recalc
-	LOCAL lnQty
+	LOCAL lnQty, lcOldG, lcBill
 	lnQty = THIS.txtQty.Value
+	* Bill No follows the GRPID while it is empty or still the previous GRPID;
+	* a Bill No typed by the user is kept
+	lcOldG = IIF(THIS.nGrp > 0, ALLTRIM(STR(THIS.nGrp)), "")
+	lcBill = ALLTRIM(THIS.txtBill.Value)
+	IF EMPTY(lcBill) .OR. lcBill == lcOldG
+		THIS.txtBill.Value = IIF(THIS.txtGrp.Value > 0, ALLTRIM(STR(THIS.txtGrp.Value)), "")
+	ENDIF
 	THIS.nGrp = THIS.txtGrp.Value
 	IF THIS.LoadGroup(THIS.nGrp) = 0 .AND. THIS.nGrp > 0 .AND. !THIS.lSilent
 		WAIT WINDOW "GRPID " + ALLTRIM(STR(THIS.nGrp)) + " has no OL in Casupord - use [Groups...] to pick one." NOWAIT
