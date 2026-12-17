@@ -576,6 +576,11 @@ DEFINE CLASS frmWiBulk AS Form
 	FUNCTION StockBalance
 	LOCAL lcProc
 	PUBLIC Psquality, Pscolour, Pbalance, Pcomment, Pdyewht
+	* white yarn stock (yarnstk.prg Querygen) needs the period msdate..medate,
+	* as wiissue.scx sets it: everything from 2015 up to today
+	PRIVATE msdate, medate
+	msdate = {^2015/01/01}
+	medate = DATE()
 	Psquality = UPPER(ALLTRIM(THIS.txtQlty.Value))
 	Pscolour = UPPER(ALLTRIM(THIS.txtColour.Value))
 	Pbalance = 0
